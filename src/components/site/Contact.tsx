@@ -3,6 +3,8 @@ import { z } from "zod";
 import { Reveal } from "./Reveal";
 import { Send } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { submitInquiry } from "@/server/inquiry";
+import { Turnstile, turnstileEnabled } from "./Turnstile";
 import mascot from "@/assets/invonics-mascot.webp";
 
 const step1Schema = z.object({
@@ -12,10 +14,19 @@ const step1Schema = z.object({
 
 const step2Schema = z.object({
   company: z.string().trim().max(120).optional().or(z.literal("")),
+  phone: z
+    .string()
+    .trim()
+    .max(40)
+    .regex(/^[+0-9 ()-]*$/, "Numbers only, for example +254 7XX XXX XXX")
+    .optional()
+    .or(z.literal("")),
   message: z.string().trim().min(10, "Add a few more details").max(1500),
 });
 
 const fullSchema = step1Schema.merge(step2Schema);
+
+const FALLBACK_MESSAGE = `Something went wrong sending your brief. Please email us at ${CONTACT_EMAIL} and we will reply within 1 business day.`;
 
 export function Contact() {
   const [step, setStep] = useState<1 | 2>(1);
@@ -23,8 +34,11 @@ export function Contact() {
     name: "",
     email: "",
     company: "",
+    phone: "",
     message: "",
+    website: "",
   });
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -64,25 +78,27 @@ export function Contact() {
       return;
     }
     setErrors({});
+    if (turnstileEnabled && !turnstileToken) {
+      setErrors({ form: "Just a second, we are checking you are not a bot. Try again." });
+      return;
+    }
     setIsSubmitting(true);
     try {
-      if (!CONTACT_EMAIL) {
+      const { name, email, company, phone, message } = r.data;
+      const result = await submitInquiry({
+        data: { name, email, company, phone, message, website: formData.website, turnstileToken },
+      });
+      if (result.ok) {
+        setSent(true);
+      } else if (result.reason === "spam") {
         setErrors({
-          message: "Our contact form is temporarily unavailable. Please check back soon.",
+          form: "We could not verify you are human. Refresh the page and try again.",
         });
-        return;
+      } else {
+        setErrors({ form: FALLBACK_MESSAGE });
       }
-      const { name, email, company, message } = r.data;
-      const subject = encodeURIComponent(
-        `New Project Inquiry from ${name}${company ? ` (${company})` : ""}`,
-      );
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nCompany: ${company || "N/A"}\n\nProject Brief:\n${message}`,
-      );
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      setSent(true);
-    } catch (err) {
-      setErrors({ message: "Failed to open email client. Please try again shortly." });
+    } catch {
+      setErrors({ form: FALLBACK_MESSAGE });
     } finally {
       setIsSubmitting(false);
     }
@@ -222,6 +238,32 @@ export function Contact() {
                               error={errors.company}
                               required={false}
                             />
+                            <Field
+                              name="phone"
+                              label="Phone or WhatsApp"
+                              type="tel"
+                              placeholder="+254 7XX XXX XXX"
+                              value={formData.phone}
+                              onChange={handleChange}
+                              error={errors.phone}
+                              required={false}
+                            />
+                            {/* Honeypot: hidden from people and screen readers, bots fill it. */}
+                            <div
+                              aria-hidden="true"
+                              className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                            >
+                              <label>
+                                Website
+                                <input
+                                  name="website"
+                                  tabIndex={-1}
+                                  autoComplete="off"
+                                  value={formData.website}
+                                  onChange={handleChange}
+                                />
+                              </label>
+                            </div>
                             <div>
                               <label className="text-xs uppercase tracking-wider text-muted-foreground">
                                 Project brief
@@ -243,6 +285,12 @@ export function Contact() {
                                 <p className="mt-1.5 text-xs text-destructive">{errors.message}</p>
                               )}
                             </div>
+                            <Turnstile onToken={setTurnstileToken} />
+                            {errors.form && (
+                              <p role="alert" className="text-xs text-destructive">
+                                {errors.form}
+                              </p>
+                            )}
                             <div className="pt-2 flex gap-3">
                               <button
                                 type="button"
