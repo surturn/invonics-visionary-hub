@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-type RevealVariant = "up" | "down" | "left" | "right" | "grid" | "dock" | "trace";
+type RevealVariant = "up" | "down" | "left" | "right" | "grid" | "dock" | "trace" | "mask";
 
 export function Reveal({
   children,
@@ -38,10 +38,10 @@ export function Reveal({
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          window.setTimeout(() => {
-            el.classList.add("in");
-            el.classList.remove("reveal-hidden");
-          }, delay);
+          // The stagger comes from the CSS transition-delay (--reveal-delay), so it is
+          // not applied a second time here.
+          el.classList.add("in");
+          el.classList.remove("reveal-hidden");
           io.disconnect();
         }
       },

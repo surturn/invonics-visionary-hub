@@ -21,7 +21,7 @@ const signals = [
 
 export function TrustBar() {
   return (
-    <section className="relative border-t border-border/60 py-16 md:py-20">
+    <section className="relative py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-5">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
           {signals.map((s, i) => (

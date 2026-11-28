@@ -1,13 +1,16 @@
-import { Magnetic, ParallaxLayer } from "./MotionSystem";
+import { Magnetic } from "./MotionSystem";
+import { ArrowOrb, ChapterIndex, Eyebrow, chapterProps } from "./Chapter";
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="cinematic-section relative isolate overflow-hidden bg-hero pt-32 pb-20 md:min-h-screen md:pt-40 md:pb-28"
+      {...chapterProps("01")}
+      className="chapter relative isolate overflow-hidden pt-28 pb-14 md:min-h-[100svh] md:pt-36 md:pb-16"
     >
-      {/* Layered backgrounds */}
-      <div className="absolute inset-0 -z-20">
+      {/* One hero visual, like a product render. Same file, size and priority as before, so
+          it stays the preloaded LCP image. */}
+      <div className="hero-visual absolute inset-0 -z-10">
         <img
           src="/hero-bg.jpg"
           alt="Invonics Technologies software studio — Nairobi, Kenya"
@@ -16,85 +19,54 @@ export function Hero() {
           decoding="async"
           width={1920}
           height={1080}
-          className="h-full w-full object-cover opacity-25 mix-blend-luminosity"
+          className="hero-visual__img h-full w-full object-cover object-[70%_50%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background" />
       </div>
-      <div className="absolute inset-0 -z-10 blueprint opacity-50" />
-      <div className="hero-topology absolute inset-0 -z-10 opacity-70" />
-      <ParallaxLayer
-        className="pointer-events-none absolute -top-40 right-[-10%] -z-10 h-[560px] w-[560px] bg-[radial-gradient(circle_at_center,var(--color-primary)_0%,transparent_70%)] opacity-15 will-change-transform"
-        speed={0.04}
-      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/75 to-background/10 md:via-background/55" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-background to-transparent" />
 
-      <div className="mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-center px-5 md:min-h-[70svh]">
-        {/* Top engineered meta-bar */}
-        <div className="mb-14 grid grid-cols-12 items-center gap-4 md:mb-20">
-          <div className="col-span-6 label-mono md:col-span-3">
-            <span className="text-primary">◆</span>&nbsp; INV-001 / NAIROBI
+      <div className="mx-auto flex min-h-[78svh] max-w-7xl flex-col justify-between px-5 md:min-h-[calc(100svh-13rem)]">
+        <div className="flex flex-1 flex-col justify-center">
+          <div className="flex items-end gap-5">
+            <ChapterIndex n="01" />
+            <Eyebrow className="mb-2">Software studio · Nairobi, Kenya</Eyebrow>
           </div>
-          <div className="col-span-6 hidden md:block">
-            <div className="signal-divider" />
-          </div>
-          <div className="col-span-6 label-mono md:col-span-3 md:text-right">
-            v2026.05 · OPERATIONAL
-          </div>
-        </div>
 
-        {/* Clean, authoritative headline */}
-        <div className="max-w-5xl">
-          <h1 className="sr-only">Custom Software Development & AI Automation Company in Nairobi, Kenya</h1>
-          <h2 className="font-display leading-[0.98] tracking-tight text-[11vw] text-gradient sm:text-6xl md:text-7xl lg:text-[5.6rem]">
-            Software That Fits How You Actually Work.
-          </h2>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Your business probably already runs on a system, and maybe even a few of them.
-            The problem is, they rarely fit your day-to-day operations. We close that gap by
-            connecting and customising what you already have. We only build from scratch when
-            your current software can&rsquo;t be saved. Fewer losses, faster operations, and
-            full visibility.
-          </p>
+          <div className="mt-8 max-w-4xl md:mt-10">
+            <h1 className="sr-only">
+              Custom Software Development & AI Automation Company in Nairobi, Kenya
+            </h1>
+            <h2 className="headline-lux hero-mask text-gradient text-[12vw] sm:text-6xl md:text-7xl lg:text-[5.75rem]">
+              Software That Fits How You Actually Work.
+            </h2>
+            <p className="body-lux hero-rise mt-8 text-base leading-relaxed text-muted-foreground md:text-lg">
+              Your business probably already runs on a system, and maybe even a few of them. The
+              problem is, they rarely fit your day-to-day operations. We close that gap by
+              connecting and customising what you already have. We only build from scratch when your
+              current software can&rsquo;t be saved. Fewer losses, faster operations, and full
+              visibility.
+            </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Magnetic
-              href="https://cal.com/invonics-booking/30min"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent-gradient px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-glow"
-            >
-              <span>Book a Strategy Call</span>
-              <svg
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+            <div className="hero-rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 [--rise-delay:120ms]">
+              <Magnetic
+                href="https://cal.com/invonics-booking/30min"
+                className="group inline-flex items-center gap-4 rounded-full bg-foreground py-1.5 pl-6 pr-1.5 text-sm font-medium text-background transition-transform duration-150 active:scale-[0.97]"
               >
-                <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Magnetic>
-            <Magnetic
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm text-foreground transition-colors hover:border-primary/60"
-            >
-              <span>Explore Our Solutions</span>
-              <span className="label-mono text-[10px]">→</span>
-            </Magnetic>
-          </div>
-        </div>
-
-        {/* Bottom engineered status row */}
-        <div className="mt-20 grid grid-cols-12 items-end gap-6 md:mt-28">
-          <div className="col-span-12 grid grid-cols-3 gap-6 md:col-span-7">
-            <SpecLine k="Discipline" v="Software · Infra · Brand" />
-            <SpecLine k="Sectors" v="Schools · Hospitality · Enterprise" />
-            <SpecLine k="Coverage" v="Nairobi · Kenya-wide" />
-          </div>
-          <div className="col-span-12 md:col-span-5">
-            <div className="signal-divider mb-5" />
-            <div className="flex items-center justify-between label-mono">
-              <span>scroll · ecosystem ↓</span>
-              <span className="text-primary">live</span>
+                <span>Book a Strategy Call</span>
+                <ArrowOrb solid />
+              </Magnetic>
+              <a href="#work" className="cta-lux group">
+                <ArrowOrb />
+                <span>Explore Our Solutions</span>
+              </a>
             </div>
           </div>
+        </div>
+
+        <div className="hero-rise mt-16 grid grid-cols-1 gap-6 border-t border-border/70 pt-6 sm:grid-cols-3 md:mt-20 [--rise-delay:240ms]">
+          <SpecLine k="Discipline" v="Software · Infra · Brand" />
+          <SpecLine k="Sectors" v="Schools · Hospitality · Enterprise" />
+          <SpecLine k="Coverage" v="Nairobi · Kenya-wide" />
         </div>
       </div>
     </section>
@@ -103,9 +75,9 @@ export function Hero() {
 
 function SpecLine({ k, v }: { k: string; v: string }) {
   return (
-    <div className="border-t border-border pt-3">
-      <div className="label-mono">{k}</div>
-      <div className="mt-1 text-sm text-foreground">{v}</div>
+    <div>
+      <div className="text-xs text-muted-foreground">{k}</div>
+      <div className="mt-1.5 text-sm text-foreground">{v}</div>
     </div>
   );
 }

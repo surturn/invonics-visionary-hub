@@ -64,26 +64,6 @@ export function Nav() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      {/* Top engineering meta-bar */}
-      <div className="hidden md:block border-b border-border/40">
-        <div className="mx-auto max-w-[1400px] px-6 flex items-center justify-between label-mono py-1.5">
-          <div className="flex items-center gap-5">
-            <span>
-              <span className="text-primary">◆</span>&nbsp; INV-001
-            </span>
-            <span className="opacity-60">NAIROBI · KE</span>
-            <span className="opacity-60">v2026.05</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.72_0.18_150)] pulse-glow" />
-              OPERATIONAL
-            </span>
-            <span className="opacity-60">EAT · 24h</span>
-          </div>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
         <div className="flex items-stretch justify-between h-16">
           {/* Logo block — sharp, bracketed */}
@@ -118,9 +98,6 @@ export function Nav() {
               const active = isActive(l.href);
               const inner = (
                 <>
-                  <span className="label-mono text-[10px] opacity-50 group-hover:opacity-100 group-hover:text-primary transition-colors">
-                    {l.index}
-                  </span>
                   <span
                     className={`text-sm transition-colors ${
                       active

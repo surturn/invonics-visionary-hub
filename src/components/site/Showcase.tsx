@@ -1,29 +1,35 @@
 import { Reveal } from "./Reveal";
+import { ChapterIndex, Eyebrow, chapterProps } from "./Chapter";
 import motion from "@/assets/showcase-motion.jpg";
 import poster from "@/assets/showcase-poster.jpg";
 import brand from "@/assets/showcase-brand.jpg";
 
 export function Showcase() {
   return (
-    <section className="relative py-28 md:py-36 border-t border-border/60 overflow-hidden">
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-primary/10 blur-3xl" />
-
+    <section {...chapterProps("08")} className="chapter relative py-32 md:py-48 overflow-hidden">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal>
-          <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
-            <span className="text-primary">●</span>&nbsp; Creative Studio
+          <div className="mb-10 flex items-end gap-5">
+            <ChapterIndex n="08" />
+            <Eyebrow className="mb-2">Creative studio</Eyebrow>
           </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-gradient leading-[1.04] max-w-3xl">
+          <h2 className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl max-w-3xl">
             Visual systems with a sense of taste.
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-12 gap-4 md:gap-5">
+        <div className="mt-20 grid grid-cols-12 gap-4 md:gap-5">
           <Reveal className="col-span-12 md:col-span-5">
             <Tile img={motion} imgW={1024} imgH={1280} title="Motion Reel · 04" tag="Motion" tall />
           </Reveal>
           <Reveal delay={100} className="col-span-12 md:col-span-7 grid grid-rows-2 gap-4 md:gap-5">
-            <Tile img={brand} imgW={1280} imgH={896} title="Identity System for Sirine" tag="Branding" />
+            <Tile
+              img={brand}
+              imgW={1280}
+              imgH={896}
+              title="Identity System for Sirine"
+              tag="Branding"
+            />
             <div className="grid grid-cols-2 gap-4 md:gap-5">
               <Tile img={poster} imgW={900} imgH={1125} title="Poster Series" tag="Print" />
               <div className="rounded-3xl glass p-7 flex flex-col justify-between min-h-[220px]">

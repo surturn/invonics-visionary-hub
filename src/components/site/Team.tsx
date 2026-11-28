@@ -1,5 +1,6 @@
 import { Reveal } from "./Reveal";
 import { Linkedin } from "lucide-react";
+import { Eyebrow } from "./Chapter";
 import t1 from "@/assets/IMG_9828.jpg";
 import t2 from "@/assets/finnly.jpeg";
 import t3 from "@/assets/sybil.jpeg";
@@ -50,20 +51,14 @@ const team = [
 
 export function Team() {
   return (
-    <section
-      id="team"
-      aria-labelledby="team-heading"
-      className="relative border-t border-border/60 py-28 md:py-36"
-    >
+    <section id="team" aria-labelledby="team-heading" className="relative pb-32 pt-8 md:pb-48">
       <div className="mx-auto max-w-7xl px-5">
         <div className="grid grid-cols-12 items-end gap-6 mb-14 md:mb-20">
           <div className="col-span-12 md:col-span-7">
-            <div className="label-mono mb-4">
-              <span className="text-primary">●</span>&nbsp; § 04 / The Team
-            </div>
+            <Eyebrow className="mb-8">The team</Eyebrow>
             <h2
               id="team-heading"
-              className="font-display text-4xl md:text-5xl lg:text-6xl text-gradient leading-[1.04]"
+              className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl"
             >
               A small studio, engineered to ship.
             </h2>

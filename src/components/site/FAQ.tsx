@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Reveal } from "./Reveal";
+import { Eyebrow } from "./Chapter";
 import { Plus } from "lucide-react";
 
 export const faqs = [
@@ -45,14 +46,12 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative py-28 md:py-36 border-t border-border/60">
+    <section id="faq" className="relative py-28 md:py-40">
       <div className="mx-auto max-w-7xl px-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <Reveal className="lg:col-span-5">
-            <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
-              <span className="text-primary">●</span>&nbsp; FAQ
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-gradient leading-[1.04]">
+            <Eyebrow className="mb-8">FAQ</Eyebrow>
+            <h2 className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl">
               Questions, answered.
             </h2>
             <p className="mt-6 text-muted-foreground max-w-md">

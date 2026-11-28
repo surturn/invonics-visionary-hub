@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
+import { ArrowOrb, ChapterIndex, Eyebrow, chapterProps } from "./Chapter";
 import { TiltCard } from "./MotionSystem";
 import saas from "@/assets/project-saas.jpg";
 import school from "@/assets/project-school.jpg";
@@ -112,26 +113,24 @@ export function Work() {
   return (
     <section
       id="work"
-      className="cinematic-section relative overflow-hidden border-t border-border/60 py-28 md:py-36"
+      {...chapterProps("06")}
+      className="chapter cinematic-section relative overflow-hidden py-32 md:py-48"
     >
-      <div className="absolute inset-0 blueprint opacity-[0.08]" />
       <div className="mx-auto max-w-7xl px-5">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-14">
           <Reveal variant="left">
-            <div className="label-mono mb-4">
-              <span className="text-primary">●</span>&nbsp; Featured Work / cinematic rail
+            <div className="mb-10 flex items-end gap-5">
+              <ChapterIndex n="06" />
+              <Eyebrow className="mb-2">Featured work</Eyebrow>
             </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-gradient leading-[1.04] max-w-3xl">
+            <h2 className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl max-w-3xl">
               A few recent projects showing what the client needed, and what we built.
             </h2>
           </Reveal>
           <Reveal delay={120} variant="right">
-            <a
-              href="#contact"
-              className="magnetic inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm text-foreground/90 transition-colors hover:border-primary/60 hover:text-primary"
-            >
-              Request a private case study
-              <span aria-hidden>→</span>
+            <a href="#contact" className="cta-lux group">
+              <ArrowOrb />
+              <span>Request a private case study</span>
             </a>
           </Reveal>
         </div>

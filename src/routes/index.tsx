@@ -6,6 +6,7 @@ import { faqs } from "@/components/site/FAQ";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
+import { ChapterRail } from "@/components/site/ChapterRail";
 const TrustBar = lazy(() =>
   import("@/components/site/TrustBar").then((m) => ({ default: m.TrustBar })),
 );
@@ -102,6 +103,7 @@ function Index() {
         />
         <StructuredData type="FAQPage" data={buildFAQSchema(faqs)} />
         <Nav />
+        <ChapterRail />
         <main>
           <Hero />
           <Belief />

@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { Eyebrow } from "./Chapter";
 import { Instagram, Twitter, Facebook, Bot } from "lucide-react";
 
 const socials = [
@@ -49,20 +50,12 @@ function TikTokIcon({ className = "h-5 w-5" }: { className?: string }) {
 
 export function Socials() {
   return (
-    <section
-      id="social"
-      className="relative py-28 md:py-36 border-t border-border/60 overflow-hidden"
-    >
-      <div className="absolute inset-0 grid-bg opacity-30" />
-      <div className="absolute -top-32 right-0 h-[400px] w-[400px] rounded-full bg-primary/15 blur-3xl float-slow" />
-
+    <section id="social" className="relative py-28 md:py-40 overflow-hidden">
       <div className="relative mx-auto max-w-7xl px-5">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <Reveal>
-            <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
-              <span className="text-primary">●</span>&nbsp; Connect
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-gradient leading-[1.04] max-w-2xl">
+            <Eyebrow className="mb-8">Connect</Eyebrow>
+            <h2 className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl max-w-2xl">
               Find us where you already are.
             </h2>
           </Reveal>

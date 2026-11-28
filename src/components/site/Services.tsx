@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Reveal } from "./Reveal";
+import { ChapterIndex, Eyebrow, chapterProps } from "./Chapter";
 import { TiltCard } from "./MotionSystem";
 import { Globe, LayoutDashboard, Palette, Search, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -62,16 +63,15 @@ export function Services() {
   const [activeService, setActiveService] = useState<string | null>(null);
 
   return (
-    <section id="services" className="relative py-28 md:py-36 border-t border-border/60">
-      <div className="absolute inset-x-0 top-0 glow-divider" />
-
+    <section id="services" {...chapterProps("05")} className="chapter relative py-32 md:py-48">
       <div className="mx-auto max-w-7xl px-5">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-20">
           <Reveal>
-            <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
-              <span className="text-primary">●</span>&nbsp; Services
+            <div className="mb-10 flex items-end gap-5">
+              <ChapterIndex n="05" />
+              <Eyebrow className="mb-2">Services</Eyebrow>
             </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-gradient leading-[1.04] max-w-2xl">
+            <h2 className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl max-w-2xl">
               A full studio of capability, all under one roof.
             </h2>
           </Reveal>

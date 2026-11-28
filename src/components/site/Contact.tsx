@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { Reveal } from "./Reveal";
+import { ChapterIndex, Eyebrow, chapterProps } from "./Chapter";
 import { Send } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import mascot from "@/assets/invonics-mascot.webp";
@@ -91,7 +92,8 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-border/60 py-24 md:py-32"
+      {...chapterProps("10")}
+      className="chapter relative overflow-hidden py-32 md:py-48"
     >
       <div className="absolute inset-0 -z-10 assistant-grid opacity-70" />
 
@@ -121,10 +123,11 @@ export function Contact() {
           {/* Right Column (Form / Copy) */}
           <Reveal delay={120} className="w-full min-w-0 order-1 lg:order-2" variant="right">
             <div>
-              <div className="label-mono mb-4">
-                <span className="text-primary">●</span>&nbsp; Contact · KE
+              <div className="mb-10 flex items-end gap-5">
+                <ChapterIndex n="10" />
+                <Eyebrow className="mb-2">Contact</Eyebrow>
               </div>
-              <h2 className="font-display text-4xl leading-[1.04] text-gradient md:text-5xl">
+              <h2 className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl">
                 Let&rsquo;s build something intelligent.
               </h2>
               <p className="mt-4 max-w-md text-muted-foreground leading-relaxed">

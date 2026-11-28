@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "./Reveal";
+import { ArrowOrb, ChapterIndex, Eyebrow, chapterProps } from "./Chapter";
 import registryShot from "@/assets/work/school-asset-registry.jpg";
 import lucklotterShot from "@/assets/work/lucklotter-overview.webp";
 
@@ -69,87 +70,103 @@ function monogram(tag: string): string {
 
 export function FeaturedSolutions() {
   return (
-    <section className="relative overflow-hidden border-t border-border/60 py-28 md:py-36">
-      <div className="absolute inset-0 blueprint opacity-[0.08]" />
+    <section {...chapterProps("04")} className="chapter relative py-32 md:py-48">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal>
-          <div className="label-mono mb-4">
-            <span className="text-primary">●</span>&nbsp; Flagship Solutions
+          <div className="flex items-end gap-5">
+            <ChapterIndex n="04" />
+            <Eyebrow className="mb-2">Flagship solutions</Eyebrow>
           </div>
-          <h2 className="max-w-3xl font-display text-4xl leading-[1.04] text-gradient md:text-5xl lg:text-6xl">
+        </Reveal>
+        <Reveal variant="mask" className="mt-10 max-w-4xl">
+          <h2 className="headline-lux text-gradient text-4xl md:text-5xl lg:text-6xl">
             Systems built around one outcome: protecting your revenue.
           </h2>
         </Reveal>
 
-        <div className="mt-20 space-y-24 md:mt-28 md:space-y-32">
+        <div className="mt-24 space-y-32 md:mt-32 md:space-y-48">
           {solutions.map((s) => (
             <div key={s.id} id={s.anchor} className="scroll-mt-28">
-              <Reveal className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
-                <div className={s.reverse ? "md:order-2" : ""}>
+              <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-10">
+                <Reveal
+                  variant={s.reverse ? "right" : "left"}
+                  className={
+                    s.reverse ? "md:order-2 md:col-span-7 md:col-start-6" : "md:col-span-7"
+                  }
+                >
                   {s.img ? (
-                    <div className="relative overflow-hidden rounded-2xl border border-border/60 shadow-card">
-                      <img
-                        src={s.img}
-                        alt={s.imgAlt}
-                        loading="lazy"
-                        decoding="async"
-                        width={s.imgW}
-                        height={s.imgH}
-                        className="h-full w-full object-cover object-top"
-                      />
-                      {s.imgNote && (
-                        <span className="absolute bottom-3 right-3 rounded-full bg-background/80 px-3 py-1 text-[11px] text-muted-foreground backdrop-blur">
-                          {s.imgNote}
-                        </span>
-                      )}
+                    <div className="device-frame">
+                      <div className="device-core">
+                        <img
+                          src={s.img}
+                          alt={s.imgAlt}
+                          loading="lazy"
+                          decoding="async"
+                          width={s.imgW}
+                          height={s.imgH}
+                          className="h-full w-full object-cover object-top"
+                        />
+                        {s.imgNote && (
+                          <span className="absolute bottom-3 right-3 rounded-full bg-background/80 px-3 py-1 text-[11px] text-muted-foreground">
+                            {s.imgNote}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   ) : (
-                    <div className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-secondary/70 via-background to-background">
-                      <div className="absolute -right-10 -top-12 h-44 w-44 rounded-full bg-primary/25 blur-3xl" />
-                      <div className="absolute -bottom-14 -left-8 h-44 w-44 rounded-full bg-primary/10 blur-3xl" />
-                      <span className="relative select-none font-display text-6xl font-semibold text-gradient">
-                        {monogram(s.tag)}
-                      </span>
+                    <div className="device-frame">
+                      <div className="device-core grid aspect-[16/10] place-items-center bg-gradient-to-br from-secondary/70 via-background to-background">
+                        <span className="select-none font-display text-6xl font-semibold text-gradient">
+                          {monogram(s.tag)}
+                        </span>
+                      </div>
                     </div>
                   )}
-                </div>
+                </Reveal>
 
-                <div className={s.reverse ? "md:order-1" : ""}>
-                  <div className="label-mono mb-4">
-                    § {s.id} / {s.tag}
+                <Reveal
+                  delay={120}
+                  className={
+                    s.reverse ? "md:order-1 md:col-span-5" : "md:col-span-4 md:col-start-9"
+                  }
+                >
+                  <div className="text-xs tracking-wide text-muted-foreground">
+                    <span className="tabular-nums text-primary">{s.id}</span>
+                    <span className="mx-2 opacity-40">/</span>
+                    {s.tag}
                   </div>
-                  <h3 className="font-display text-3xl leading-[1.06] text-foreground md:text-4xl">
+                  <h3 className="headline-lux mt-5 text-3xl text-foreground md:text-4xl">
                     {s.title}
                   </h3>
-                  <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+                  <p className="body-lux mt-6 text-base leading-relaxed text-muted-foreground">
                     {s.pitch}
                   </p>
-                  <div className="mt-6 flex flex-wrap items-center gap-4">
-                    <span className="rounded-full bg-primary/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-primary">
-                      {s.metric}
-                    </span>
+                  <div className="mt-6 text-xs tracking-wide text-primary">{s.metric}</div>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                     {s.earlyAccessUrl && (
                       <a
                         href={s.earlyAccessUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-semibold text-foreground/90 hover:text-primary transition-colors"
+                        className="cta-lux group"
                       >
-                        Request early access ↗
+                        <ArrowOrb />
+                        <span>Request early access</span>
                       </a>
                     )}
                     {s.caseStudySlug && (
                       <Link
                         to="/portfolio/$slug"
                         params={{ slug: s.caseStudySlug }}
-                        className="text-sm font-semibold text-foreground/90 hover:text-primary transition-colors"
+                        className="cta-lux group"
                       >
-                        View case study →
+                        <ArrowOrb />
+                        <span>View case study</span>
                       </Link>
                     )}
                   </div>
-                </div>
-              </Reveal>
+                </Reveal>
+              </div>
             </div>
           ))}
         </div>
