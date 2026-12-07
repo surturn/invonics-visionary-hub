@@ -16,11 +16,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio/index'
+import { Route as LearnIndexRouteImport } from './routes/learn/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as WorkSlugRouteImport } from './routes/work/$slug'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio/$slug'
+import { Route as LearnSlugRouteImport } from './routes/learn/$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 
 const SearchRoute = SearchRouteImport.update({
@@ -58,6 +60,11 @@ const PortfolioIndexRoute = PortfolioIndexRouteImport.update({
   path: '/portfolio/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -83,6 +90,11 @@ const PortfolioSlugRoute = PortfolioSlugRouteImport.update({
   path: '/portfolio/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnSlugRoute = LearnSlugRouteImport.update({
+  id: '/learn/$slug',
+  path: '/learn/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
@@ -95,11 +107,13 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/search': typeof SearchRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/learn/': typeof LearnIndexRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/work/': typeof WorkIndexRoute
@@ -110,11 +124,13 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/search': typeof SearchRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/learn': typeof LearnIndexRoute
   '/portfolio': typeof PortfolioIndexRoute
   '/services': typeof ServicesIndexRoute
   '/work': typeof WorkIndexRoute
@@ -126,11 +142,13 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/search': typeof SearchRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/learn/$slug': typeof LearnSlugRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/learn/': typeof LearnIndexRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/work/': typeof WorkIndexRoute
@@ -143,11 +161,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/search'
     | '/blog/$slug'
+    | '/learn/$slug'
     | '/portfolio/$slug'
     | '/services/$slug'
     | '/solutions/$slug'
     | '/work/$slug'
     | '/blog/'
+    | '/learn/'
     | '/portfolio/'
     | '/services/'
     | '/work/'
@@ -158,11 +178,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/search'
     | '/blog/$slug'
+    | '/learn/$slug'
     | '/portfolio/$slug'
     | '/services/$slug'
     | '/solutions/$slug'
     | '/work/$slug'
     | '/blog'
+    | '/learn'
     | '/portfolio'
     | '/services'
     | '/work'
@@ -173,11 +195,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/search'
     | '/blog/$slug'
+    | '/learn/$slug'
     | '/portfolio/$slug'
     | '/services/$slug'
     | '/solutions/$slug'
     | '/work/$slug'
     | '/blog/'
+    | '/learn/'
     | '/portfolio/'
     | '/services/'
     | '/work/'
@@ -189,11 +213,13 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   SearchRoute: typeof SearchRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  LearnSlugRoute: typeof LearnSlugRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  LearnIndexRoute: typeof LearnIndexRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
@@ -250,6 +276,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/': {
+      id: '/learn/'
+      path: '/learn'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -285,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/$slug': {
+      id: '/learn/$slug'
+      path: '/learn/$slug'
+      fullPath: '/learn/$slug'
+      preLoaderRoute: typeof LearnSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/blog/$slug'
@@ -301,11 +341,13 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   SearchRoute: SearchRoute,
   BlogSlugRoute: BlogSlugRoute,
+  LearnSlugRoute: LearnSlugRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  LearnIndexRoute: LearnIndexRoute,
   PortfolioIndexRoute: PortfolioIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
