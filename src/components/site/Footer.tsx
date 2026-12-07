@@ -77,6 +77,15 @@ export function Footer() {
                   Process
                 </a>
               </li>
+              <li>
+                <Link
+                  className="text-foreground/80 hover:text-foreground"
+                  to="/learn/$slug"
+                  params={{ slug: "customer-retention" }}
+                >
+                  Customer Retention Guide
+                </Link>
+              </li>
             </ul>
           </div>
 

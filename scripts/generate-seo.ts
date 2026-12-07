@@ -52,7 +52,10 @@ type ContentEntry = {
 
 function readContentEntries(dirName: string): ContentEntry[] {
   return getSlugsFromDir(dirName).map((slug) => {
-    const source = fs.readFileSync(path.join(rootDir, "src", "content", dirName, `${slug}.ts`), "utf8");
+    const source = fs.readFileSync(
+      path.join(rootDir, "src", "content", dirName, `${slug}.ts`),
+      "utf8",
+    );
     const summary = readStringField(source, "summary");
     return {
       slug,
@@ -130,7 +133,11 @@ async function fetchPublishedBlogPosts(): Promise<CosmicBlogPost[]> {
     return objects as CosmicBlogPost[];
   } catch (error) {
     // Cosmic returns a 404-shaped rejection (not an Error) for zero results.
-    if (typeof error === "object" && error !== null && (error as { status?: unknown }).status === 404) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      (error as { status?: unknown }).status === 404
+    ) {
       return [];
     }
     console.error("Failed to fetch blog posts from Cosmic — omitting blog URLs this run.", error);
@@ -146,6 +153,19 @@ async function generate() {
   const solutions = solutionEntries.map((e) => e.slug);
   const servicePages = serviceEntries.filter((e) => e.hasPage).map((e) => e.slug);
   const blogPosts = await fetchPublishedBlogPosts();
+  // /learn pages (wiki + articles). Their body copy lives in a sibling .md file, so
+  // lastmod comes from the hand-maintained dateModified field rather than git.
+  const learnEntries = readContentEntries("learn").map((e) => {
+    const source = fs.readFileSync(
+      path.join(rootDir, "src", "content", "learn", `${e.slug}.ts`),
+      "utf8",
+    );
+    const modified = readStringField(source, "dateModified");
+    return {
+      ...e,
+      lastmod: modified ? new Date(`${modified}T00:00:00+03:00`).toISOString() : null,
+    };
+  });
 
   // Newest real post date, used as the blog index lastmod. Null when no posts are known.
   const newestPostDate = blogPosts
@@ -163,14 +183,21 @@ async function generate() {
   <url><loc>https://invonicstechnologies.com/portfolio</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://invonicstechnologies.com/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://invonicstechnologies.com/blog</loc>${lastmodTag(blogIndexLastmod)}<changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://invonicstechnologies.com/learn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 `;
+
+  learnEntries.forEach((e) => {
+    sitemap += `  <url><loc>https://invonicstechnologies.com/learn/${e.slug}</loc>${lastmodTag(e.lastmod)}<changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
+  });
 
   portfolio.forEach((slug) => {
     const lastmod = lastmodTag(gitLastModified(`src/content/portfolio/${slug}.ts`));
     sitemap += `  <url><loc>https://invonicstechnologies.com/portfolio/${slug}</loc>${lastmod}<changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
   });
   blogPosts.forEach((post) => {
-    const lastmod = lastmodTag(post.published_at ? new Date(post.published_at).toISOString() : null);
+    const lastmod = lastmodTag(
+      post.published_at ? new Date(post.published_at).toISOString() : null,
+    );
     sitemap += `  <url><loc>https://invonicstechnologies.com/blog/${post.slug}</loc>${lastmod}<changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
   });
   servicePages.forEach((slug) => {
@@ -212,8 +239,16 @@ async function generate() {
       `${SITE}/blog`,
       "Field notes on software architecture, AI automation and building for African businesses",
     ),
+    link(
+      "Learn",
+      `${SITE}/learn`,
+      "Sourced guides on customer retention for Kenyan businesses, and how LuckLotter flags overdue regulars",
+    ),
     link("Contact", `${SITE}/contact`, "Send an inquiry to the team"),
   ];
+  const learnLinks = learnEntries.map((e) =>
+    link(e.title, `${SITE}/learn/${e.slug}`, e.description),
+  );
   const contactLines = [
     `- Website: ${SITE}`,
     `- Contact form: ${SITE}/contact`,
@@ -246,6 +281,7 @@ async function generate() {
     ),
     section("Services", serviceLinks),
     section("Solutions", solutionLinks),
+    section("Guides", learnLinks),
     section("Blog posts", blogLinks),
     section("Contact", contactLines),
   ]);
@@ -265,6 +301,10 @@ async function generate() {
       solutionEntries.map((e) =>
         link(e.title, `${SITE}/solutions/${e.slug}`, e.summary || e.description),
       ),
+    ),
+    section(
+      "Guides",
+      learnEntries.map((e) => link(e.title, `${SITE}/learn/${e.slug}`, e.summary || e.description)),
     ),
     section("Blog posts", blogLinks),
     section("Contact", contactLines),

@@ -118,3 +118,28 @@ export interface BlogPost {
   publishedAt: string;
   metaDescription?: string;
 }
+
+/**
+ * A long-form educational page under /learn: either a reference "wiki" page or
+ * an "article". Body copy lives in a sibling .md file (imported with ?raw) so
+ * it can be edited without touching TSX.
+ */
+export interface LearnPage {
+  kind: "wiki" | "article";
+  title: string;
+  slug: string;
+  /** Browser/search title, kept under 60 characters. */
+  seoTitle: string;
+  metaDescription: string;
+  summary: string;
+  /** Short label above the H1. */
+  eyebrow: string;
+  datePublished: string;
+  dateModified: string;
+  readingMinutes: number;
+  body: string;
+  faqs: { q: string; a: string }[];
+  /** Optional call to action shown after the body. */
+  cta?: { heading: string; body: string; label: string; href: string };
+  related?: { slug: string; label: string }[];
+}
